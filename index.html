@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/webp" href="images/emblem.webp">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FoodEstablishment","name":"FrantzCOOKING","description":"Plateaux salés et sucrés faits maison sur commande pour vos événements.","url":"https://frantzcooking.fr/","telephone":"+33763933037","image":"https://frantzcooking.fr/og-image.jpg","servesCuisine":"Traiteur, pâtisserie","areaServed":"Île-de-France","address":{"@type":"PostalAddress","addressLocality":"Argenteuil","addressCountry":"FR"},"sameAs":["https://www.instagram.com/frantzcooking","https://www.tiktok.com/@frantzcooking","https://www.facebook.com/frantzcooking"]}
+{"@context":"https://schema.org","@type":"FoodEstablishment","name":"FrantzCOOKING","description":"Plateaux salés et sucrés faits maison sur commande pour vos événements.","url":"https://frantzcooking.fr/","telephone":"+33763933037","image":"https://frantzcooking.fr/og-image.jpg","servesCuisine":"Traiteur, pâtisserie","areaServed":"Île-de-France","address":{"@type":"PostalAddress","addressLocality":"Argenteuil","addressCountry":"FR"},"founder":{"@type":"Person","name":"Frantz Guigma"},"sameAs":["https://www.instagram.com/frantzcooking","https://www.tiktok.com/@frantzcooking","https://www.facebook.com/frantzcooking"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@
   --bg: #A68464;          /* camel, fond principal */
   --head: #FBF5EC;        /* titres crème sur le fond camel */
   --fg: #2F1F15;          /* texte brun foncé */
-  --muted: #4A3427;
+  --muted: #2F1F15;
   --line: #C9AE91;
   --accent: #3A261B;      /* brun, boutons et mots mis en valeur sur le fond camel */
   --accent-fg: #FBF5EC;
@@ -65,12 +65,12 @@ h1, h2 { color: var(--head); }
 .logo img { height: 46px; width: auto; display: block; }
 .logo b { font-weight: 400; color: var(--accent); }
 .nav { display: flex; gap: 18px; font-size: .92rem; font-weight: 500; flex-wrap: wrap; }
-.nav a { text-decoration: none; color: var(--muted); }
+.nav a { text-decoration: none; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px; }
 .nav a:hover { color: var(--accent); }
 
 .lang { display: inline-flex; border: 1.5px solid var(--gold); border-radius: 999px; padding: 3px; gap: 2px; }
-.lang button { appearance: none; border: 0; background: transparent; color: var(--head); font: 600 .82rem var(--font-body); padding: 7px 11px; border-radius: 999px; cursor: pointer; min-height: 34px; }
-.lang button:hover { background: rgba(251,245,236,.16); }
+.lang button { appearance: none; border: 0; background: transparent; color: #2F1F15; font: 600 .82rem var(--font-body); padding: 7px 11px; border-radius: 999px; cursor: pointer; min-height: 44px; min-width: 44px; }
+.lang button:hover { background: rgba(251,245,236,.4); }
 .lang button[aria-pressed="true"] { background: var(--head); color: #3A261B; }
 @media (max-width: 560px) { .top { gap: 8px; } .lang { order: 3; width: 100%; justify-content: space-between; } .lang button { flex: 1; } }
 /* desktop : catalogue en deux colonnes sur grand écran */
@@ -121,7 +121,7 @@ section { padding-block: 40px; border-top: 1px solid var(--gold); }
 .ask { font-size: .82rem; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .price small { font-weight: 500; color: var(--muted); font-size: .78rem; }
 .stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; background: var(--card); }
-.stepper button { appearance: none; border: 0; background: transparent; color: var(--fg); font: 600 1.2rem var(--font-body); width: 38px; height: 38px; border-radius: 999px; cursor: pointer; }
+.stepper button { appearance: none; border: 0; background: transparent; color: var(--fg); font: 600 1.2rem var(--font-body); width: 44px; height: 44px; border-radius: 999px; cursor: pointer; }
 .stepper button:hover { color: var(--accent); }
 .stepper output { min-width: 26px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
 .row.has { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent); }
@@ -179,6 +179,22 @@ textarea { min-height: 96px; resize: vertical; }
 .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1.5px solid var(--gold); margin-top: 14px; padding-top: 12px; font-family: var(--font-display); font-size: 1.7rem; }
 .total span:last-child { font-variant-numeric: tabular-nums; }
 .actions { display: grid; gap: 10px; margin-top: 18px; }
+.revs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.rev { margin: 0; background: var(--card); color: var(--fg); border-radius: 18px; padding: 20px 22px; }
+.rev .stars { color: #8A5A12; letter-spacing: 3px; font-size: 1.05rem; }
+.rev blockquote { margin: 10px 0 12px; font-family: var(--font-display); font-size: 1.15rem; line-height: 1.4; }
+.rev figcaption { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.note.deposit { margin: 8px 0 0; line-height: 1.5; }
+.about { display: flex; align-items: center; gap: 28px; background: var(--card); color: var(--fg); border-radius: 22px; padding: 24px; }
+.about img { width: 160px; height: 160px; flex: none; border-radius: 50%; object-fit: cover; border: 4px solid var(--gold); }
+.about h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 8px; color: var(--fg); }
+.about p { margin: 0 0 8px; max-width: 56ch; line-height: 1.55; }
+@media (max-width: 560px) { .about { flex-direction: column; text-align: center; padding: 22px 18px; } }
+.note.info { margin: -6px 0 14px; font-size: .92rem; font-weight: 500; }
+.chips { position: sticky; top: 0; z-index: 3; display: flex; gap: 8px; overflow-x: auto; padding: 8px 0; margin-bottom: 4px; background: var(--bg); scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chips a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 999px; color: var(--fg); background: var(--card); text-decoration: none; font-weight: 600; font-size: .9rem; }
+.group { scroll-margin-top: 64px; }
 .note { font-size: .82rem; color: var(--muted); margin: 10px 0 0; }
 .msg { margin-top: 12px; font-size: .9rem; min-height: 1.3em; color: var(--accent); font-weight: 600; }
 .preview { display: none; white-space: pre-wrap; background: var(--bg); border: 1.5px dashed var(--line); border-radius: 10px; padding: 12px; font-size: .85rem; margin-top: 12px; overflow-wrap: anywhere; }
@@ -189,14 +205,14 @@ textarea { min-height: 96px; resize: vertical; }
 .ct { padding: 18px; min-width: 0; }
 .ct .k { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .ct .v { font-family: var(--font-display); font-size: 1.45rem; margin-top: 4px; overflow-wrap: anywhere; user-select: all; }
-.ct a.lnk { display: inline-block; margin-top: 8px; font-size: .9rem; font-weight: 600; color: var(--accent); }
+.ct a.lnk { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: .9rem; font-weight: 600; color: var(--accent); }
 footer { padding-block: 30px 10px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 /* floating cart bar */
 .bar { --accent: #FBF5EC; position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: #3A261B; color: #FBF5EC; border-top: 1.5px solid var(--gold); display: flex; justify-content: space-between; align-items: center; gap: 12px; transform: translateY(110%); transition: transform .25s; z-index: 5; }
 .bar.on { transform: none; }
 .bar b { font-variant-numeric: tabular-nums; }
-.bar a { background: var(--accent); color: var(--accent-fg); text-decoration: none; font-weight: 700; padding: 10px 20px; border-radius: 999px; }
+.bar a { background: var(--accent); color: #3A261B; text-decoration: none; font-weight: 700; padding: 10px 20px; border-radius: 999px; }
 .fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 4; display: inline-flex; align-items: center; gap: 8px; background: #25D366; color: #0B2E13; font-weight: 700; text-decoration: none; padding: 12px 18px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.28); }
 .fab:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .fab svg { width: 20px; height: 20px; fill: currentColor; }
@@ -251,7 +267,25 @@ footer { margin-bottom: 70px; }
       <h2 data-t>Catalogue</h2>
       <p data-t>Ajoutez vos produits avec + et −. Pour les plateaux, vous choisissez vos variétés dans la liste, à indiquer dans les précisions de la commande.</p>
     </div>
+    <p class="note info" data-t>Commande à passer au moins 1 semaine à l’avance. Acompte de 30 % pour valider la commande, le reste à la livraison ou au retrait. Retrait à Argenteuil ou livraison : 5 € par tranche de 10 km depuis Argenteuil, jusqu’à 100 km.</p>
+    <nav class="chips" id="chips" aria-label="Catégories"></nav>
     <div id="menu"></div>
+  </section>
+
+  <section id="apropos">
+    <div class="about">
+      <img src="images/frantz.webp" data-alt="Portrait de Frantz Guigma" alt="Portrait de Frantz Guigma" width="240" height="240" loading="lazy">
+      <div>
+        <h2 data-t>Qui est derrière FrantzCOOKING ?</h2>
+        <p data-t>Je m’appelle Frantz Guigma. Data scientist et actuaire de métier, je suis passionné de cuisine depuis tout petit.</p>
+        <p data-t>Chez FrantzCOOKING, tout est fait maison et sur commande, avec un seul objectif : sublimer vos papilles.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="avis">
+    <div class="sec-head"><h2 data-t>Avis clients</h2><p data-t>Retours reçus sur notre Instagram et notre Facebook.</p></div>
+    <div class="revs"><figure class="rev"><div class="stars" role="img" aria-label="5 sur 5">★★★★★</div><blockquote lang="fr">Mes tantes m’ont fait une surprise et elles ont commandé chez toi. Le gâteau, les plateaux salés, tout était parfait. On s’est régalé et j’ai adoré mon gâteau.</blockquote><figcaption>Koyalta · Octobre 2023</figcaption></figure><figure class="rev"><div class="stars" role="img" aria-label="5 sur 5">★★★★★</div><blockquote lang="fr">Très très bon comme gâteau, mes parents ont été très contents au niveau gustatif et au niveau de la beauté du gâteau. Vraiment merci beaucoup à toi !</blockquote><figcaption>Leslye · Octobre 2023</figcaption></figure><figure class="rev"><div class="stars" role="img" aria-label="5 sur 5">★★★★★</div><blockquote lang="fr">Gâteau apprécié de tous, sans exception. Il était super beau et super bon. Pas trop sucré au goût, juste ce qu’il faut.</blockquote><figcaption>Karen · Octobre 2023</figcaption></figure><figure class="rev"><div class="stars" role="img" aria-label="5 sur 5">★★★★★</div><blockquote lang="fr">Merci beaucoup pour tout. On a adoré et nos invités aussi ! Et la livraison super pratique.</blockquote><figcaption>Une cliente · Octobre 2023</figcaption></figure><figure class="rev"><div class="stars" role="img" aria-label="5 sur 5">★★★★★</div><blockquote lang="fr">On s’est régalé sur le salé. Encore une fois, hot dog et club sandwich, c’est ce qu’on a préféré.</blockquote><figcaption>Une cliente · Octobre 2023</figcaption></figure><figure class="rev"><div class="stars" role="img" aria-label="5 sur 5">★★★★★</div><blockquote lang="fr">On a tous aimé chaque mignardise sucrée et salée ! On va recommander la prochaine fois. Service impeccable.</blockquote><figcaption>Un client · Août 2023</figcaption></figure></div>
   </section>
 
   <section id="commande">
@@ -313,6 +347,7 @@ footer { margin-bottom: 70px; }
         <h3 data-t>Récapitulatif</h3>
         <div id="recap"></div>
         <div class="total"><span data-t>Total</span><span id="total">0 €</span></div>
+        <p class="note deposit" id="deposit"></p>
         <div class="actions">
           <button class="btn primary" id="wa" type="button" data-t>Envoyer sur WhatsApp</button>
           <button class="btn" id="sumup" type="button" data-t>Payer avec SumUp</button>
@@ -391,6 +426,18 @@ var IMG = {
 /* ===== Langues : FR (par défaut), EN, ES. La commande WhatsApp reste toujours en français pour le traiteur. ===== */
 var LANG = "fr";
 var TR = {
+"Qui est derrière FrantzCOOKING ?": ["Who is behind FrantzCOOKING?","¿Quién está detrás de FrantzCOOKING?"],
+"Je m’appelle Frantz Guigma. Data scientist et actuaire de métier, je suis passionné de cuisine depuis tout petit.": ["My name is Frantz Guigma. A data scientist and actuary by profession, I have loved cooking since I was a child.","Me llamo Frantz Guigma. Soy científico de datos y actuario de profesión, y me apasiona cocinar desde pequeño."],
+"Chez FrantzCOOKING, tout est fait maison et sur commande, avec un seul objectif : sublimer vos papilles.": ["At FrantzCOOKING, everything is homemade and made to order, with a single goal: to delight your taste buds.","En FrantzCOOKING todo es casero y por encargo, con un único objetivo: deleitar su paladar."],
+"Portrait de Frantz Guigma": ["Portrait of Frantz Guigma","Retrato de Frantz Guigma"],
+"Avis clients": ["Customer reviews","Opiniones de clientes"],
+"Retours reçus sur notre Instagram et notre Facebook.": ["Feedback received on our Instagram and Facebook.","Comentarios recibidos en nuestro Instagram y Facebook."],
+"Acompte de 30 % pour valider : {a}": ["30% deposit to confirm: {a}","Anticipo del 30 % para confirmar: {a}"],
+"Reste à régler à la livraison ou au retrait : {b}": ["Balance due on delivery or pickup: {b}","Resto a pagar en la entrega o recogida: {b}"],
+"Layer cake · 8 à 12 parts": ["Layer cake · 8 to 12 servings","Layer cake · 8 a 12 porciones"],
+"Layer cake · 12 à 16 parts": ["Layer cake · 12 to 16 servings","Layer cake · 12 a 16 porciones"],
+"Layer cake · 16 à 20 parts": ["Layer cake · 16 to 20 servings","Layer cake · 16 a 20 porciones"],
+"Commande à passer au moins 1 semaine à l’avance. Acompte de 30 % pour valider la commande, le reste à la livraison ou au retrait. Retrait à Argenteuil ou livraison : 5 € par tranche de 10 km depuis Argenteuil, jusqu’à 100 km.": ["Orders must be placed at least 1 week in advance. A 30% deposit confirms the order, the balance is paid on delivery or pickup. Pickup in Argenteuil or delivery: €5 per 10 km from Argenteuil, up to 100 km.","Los pedidos deben hacerse con al menos 1 semana de antelación. Un anticipo del 30 % confirma el pedido y el resto se paga en la entrega o recogida. Recogida en Argenteuil o entrega: 5 € por cada 10 km desde Argenteuil, hasta 100 km."],
 "Mini-burgers faits maison": ["Homemade mini burgers","Mini hamburguesas caseras"],
 "Plateau de macarons": ["Macaron platter","Bandeja de macarons"],
 "Beignets faits maison": ["Homemade doughnuts","Buñuelos caseros"],
@@ -525,6 +572,18 @@ var TR = {
 };
 
 var TR2 = {
+"Qui est derrière FrantzCOOKING ?": ["Wer steckt hinter FrantzCOOKING?","FrantzCOOKING 背后是谁？"],
+"Je m’appelle Frantz Guigma. Data scientist et actuaire de métier, je suis passionné de cuisine depuis tout petit.": ["Ich heiße Frantz Guigma. Von Beruf Data Scientist und Aktuar, koche ich leidenschaftlich gern, seit ich klein bin.","我叫 Frantz Guigma，职业是数据科学家和精算师，从小就热爱烹饪。"],
+"Chez FrantzCOOKING, tout est fait maison et sur commande, avec un seul objectif : sublimer vos papilles.": ["Bei FrantzCOOKING ist alles hausgemacht und auf Bestellung, mit einem einzigen Ziel: Ihren Gaumen zu verwöhnen.","在 FrantzCOOKING，一切都是自制并按订单制作，只有一个目标：让您的味蕾得到升华。"],
+"Portrait de Frantz Guigma": ["Porträt von Frantz Guigma","Frantz Guigma 的肖像"],
+"Avis clients": ["Kundenstimmen","客户评价"],
+"Retours reçus sur notre Instagram et notre Facebook.": ["Rückmeldungen auf Instagram und Facebook.","来自我们 Instagram 和 Facebook 的反馈。"],
+"Acompte de 30 % pour valider : {a}": ["30 % Anzahlung zur Bestätigung: {a}","确认订单需支付 30% 定金：{a}"],
+"Reste à régler à la livraison ou au retrait : {b}": ["Restzahlung bei Lieferung oder Abholung: {b}","余款在配送或自取时支付：{b}"],
+"Layer cake · 8 à 12 parts": ["Layer Cake · 8 bis 12 Stücke","夹心蛋糕 · 8 至 12 份"],
+"Layer cake · 12 à 16 parts": ["Layer Cake · 12 bis 16 Stücke","夹心蛋糕 · 12 至 16 份"],
+"Layer cake · 16 à 20 parts": ["Layer Cake · 16 bis 20 Stücke","夹心蛋糕 · 16 至 20 份"],
+"Commande à passer au moins 1 semaine à l’avance. Acompte de 30 % pour valider la commande, le reste à la livraison ou au retrait. Retrait à Argenteuil ou livraison : 5 € par tranche de 10 km depuis Argenteuil, jusqu’à 100 km.": ["Bestellung mindestens 1 Woche im Voraus. Eine Anzahlung von 30 % bestätigt die Bestellung, der Rest wird bei Lieferung oder Abholung bezahlt. Abholung in Argenteuil oder Lieferung: 5 € pro 10 km ab Argenteuil, bis 100 km.","请至少提前 1 周下单。支付 30% 定金确认订单，余款在配送或自取时支付。可在 Argenteuil 自取或配送：从 Argenteuil 起每 10 公里 5 欧元，最远 100 公里。"],
 "Mini-burgers faits maison": ["Hausgemachte Mini-Burger","自制迷你汉堡"],
 "Plateau de macarons": ["Macaron-Platte","马卡龙拼盘"],
 "Beignets faits maison": ["Hausgemachte Krapfen","自制甜甜圈"],
@@ -750,9 +809,9 @@ var CATALOG = [
     { id: "bx7", photos: ["brick1","brick2"], start: 0, name: "Bricks · box de 30", price: 25, unit: "box", desc: "30 pièces." }
   ]},
   { group: "Layer cakes & plat", sub: "Parfum et type de cake à préciser dans le formulaire. Décors réalisés sur mesure, photos indicatives.", strip: CAKES, items: [
-    { id: "lc1", photos: CAKES.slice(0), start: 0, name: "Layer cake · 45 €", price: 45, unit: "gâteau", desc: "8 à 12 parts." },
-    { id: "lc2", photos: CAKES.slice(0), start: 4, name: "Layer cake · 55 €", price: 55, unit: "gâteau", desc: "12 à 16 parts." },
-    { id: "lc3", photos: CAKES.slice(0), start: 5, name: "Layer cake · 65 €", price: 65, unit: "gâteau", desc: "16 à 20 parts." },
+    { id: "lc1", photos: CAKES.slice(0), start: 0, name: "Layer cake · 8 à 12 parts", price: 45, unit: "gâteau" },
+    { id: "lc2", photos: CAKES.slice(0), start: 4, name: "Layer cake · 12 à 16 parts", price: 55, unit: "gâteau" },
+    { id: "lc3", photos: CAKES.slice(0), start: 5, name: "Layer cake · 16 à 20 parts", price: 65, unit: "gâteau" },
     { id: "tc1", photos: ["tchiep"], start: 0, name: "Tchiep", price: 70, unit: "plat", desc: "" }
   ]}
 ];
@@ -766,8 +825,9 @@ function $(id) { return document.getElementById(id); }
 
 function renderMenu() {
   var html = "";
+  $("chips").innerHTML = CATALOG.map(function (g, gi) { return '<a href="#cat' + gi + '">' + tr(g.group) + '</a>'; }).join("");
   CATALOG.forEach(function (g, gi) {
-    html += '<div class="group"><h3>' + tr(g.group) + '</h3>' + (g.sub ? '<p class="sub">' + tr(g.sub) + '</p>' : '');
+    html += '<div class="group" id="cat' + gi + '"><h3>' + tr(g.group) + '</h3>' + (g.sub ? '<p class="sub">' + tr(g.sub) + '</p>' : '');
     if (g.strip) {
       html += '<div class="strip">' + g.strip.map(function (k, i) {
         return '<button type="button" data-gal="g' + gi + '" data-i="' + i + '" aria-label="' + tr("Agrandir la photo") + ' ' + (i + 1) + '"><img src="' + IMG[k] + '" alt="' + tr("Gâteau réalisé par FrantzCOOKING") + '" loading="lazy"></button>';
@@ -864,6 +924,8 @@ function update() {
   $("recap").innerHTML = html;
   var grand = total + dl.fee;
   $("total").textContent = eur(grand);
+  var dep = Math.ceil(grand * 0.3);
+  $("deposit").innerHTML = grand > 0 ? fmt(tr("Acompte de 30 % pour valider : {a}"), { a: "<b>" + eur(dep) + "</b>" }) + "<br>" + fmt(tr("Reste à régler à la livraison ou au retrait : {b}"), { b: eur(grand - dep) }) : "";
   $("barCount").textContent = count; $("barWord").textContent = tr("article(s)");
   $("barTotal").textContent = eur(grand);
   $("bar").classList.toggle("on", count > 0);
@@ -902,6 +964,7 @@ function buildMessage() {
   ls.forEach(function (l) { total += l.it.price * l.n; t += "• " + l.n + " × " + l.it.name + " (" + eur(l.it.price * l.n) + ")\n"; });
   if (mode === "Livraison") t += "• " + deliveryText(dl) + "\n";
   t += "\nTotal : " + eur(total + dl.fee) + (dl.state === "ok" || dl.state === "estimate" ? " (livraison incluse)" : mode === "Livraison" ? " (hors livraison, sur devis)" : "") + "\n\n";
+  t += "Acompte de 30 % pour valider : " + eur(Math.ceil((total + dl.fee) * 0.3)) + " (le reste à la livraison ou au retrait)\n\n";
   t += "Nom : " + prenom + " " + nom + "\nTéléphone : " + tel + "\n";
   var p = date.split("-");
   t += "Date de la prestation : " + (p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : date) + "\n";
@@ -945,7 +1008,7 @@ $("sumup").addEventListener("click", function () {
 });
 
 (function () {
-  var d = new Date(); d.setDate(d.getDate() + 2);
+  var d = new Date(); d.setDate(d.getDate() + 7);
   var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   $("date").min = iso;
 })();
