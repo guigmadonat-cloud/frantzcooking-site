@@ -179,6 +179,12 @@ textarea { min-height: 96px; resize: vertical; }
 .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1.5px solid var(--gold); margin-top: 14px; padding-top: 12px; font-family: var(--font-display); font-size: 1.7rem; }
 .total span:last-child { font-variant-numeric: tabular-nums; }
 .actions { display: grid; gap: 10px; margin-top: 18px; }
+.revs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.rev { margin: 0; background: var(--card); color: var(--fg); border-radius: 18px; padding: 20px 22px; }
+.rev .stars { color: #8A5A12; letter-spacing: 3px; font-size: 1.05rem; }
+.rev blockquote { margin: 10px 0 12px; font-family: var(--font-display); font-size: 1.15rem; line-height: 1.4; }
+.rev figcaption { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.note.deposit { margin: 8px 0 0; line-height: 1.5; }
 .note.info { margin: -6px 0 14px; font-size: .92rem; font-weight: 500; }
 .chips { position: sticky; top: 0; z-index: 3; display: flex; gap: 8px; overflow-x: auto; padding: 8px 0; margin-bottom: 4px; background: var(--bg); scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
@@ -256,9 +262,14 @@ footer { margin-bottom: 70px; }
       <h2 data-t>Catalogue</h2>
       <p data-t>Ajoutez vos produits avec + et −. Pour les plateaux, vous choisissez vos variétés dans la liste, à indiquer dans les précisions de la commande.</p>
     </div>
-    <p class="note info" data-t>Commande à passer au moins 2 jours à l’avance. Retrait à Argenteuil ou livraison : 5 € par tranche de 10 km depuis Argenteuil, jusqu’à 100 km.</p>
+    <p class="note info" data-t>Commande à passer au moins 1 semaine à l’avance. Acompte de 30 % pour valider la commande, le reste à la livraison ou au retrait. Retrait à Argenteuil ou livraison : 5 € par tranche de 10 km depuis Argenteuil, jusqu’à 100 km.</p>
     <nav class="chips" id="chips" aria-label="Catégories"></nav>
     <div id="menu"></div>
+  </section>
+
+  <section id="avis">
+    <div class="sec-head"><h2 data-t>Avis clients</h2><p data-t>Retours reçus sur notre Instagram et notre Facebook.</p></div>
+    <div class="revs"><figure class="rev"><div class="stars" role="img" aria-label="5 sur 5">★★★★★</div><blockquote lang="fr">Mes tantes m’ont fait une surprise et elles ont commandé chez toi. Le gâteau, les plateaux salés, tout était parfait. On s’est régalé et j’ai adoré mon gâteau.</blockquote><figcaption>Koyalta · Octobre 2023</figcaption></figure><figure class="rev"><div class="stars" role="img" aria-label="5 sur 5">★★★★★</div><blockquote lang="fr">Très très bon comme gâteau, mes parents ont été très contents au niveau gustatif et au niveau de la beauté du gâteau. Vraiment merci beaucoup à toi !</blockquote><figcaption>Leslye · Octobre 2023</figcaption></figure><figure class="rev"><div class="stars" role="img" aria-label="5 sur 5">★★★★★</div><blockquote lang="fr">Gâteau apprécié de tous, sans exception. Il était super beau et super bon. Pas trop sucré au goût, juste ce qu’il faut.</blockquote><figcaption>Karen · Octobre 2023</figcaption></figure><figure class="rev"><div class="stars" role="img" aria-label="5 sur 5">★★★★★</div><blockquote lang="fr">Merci beaucoup pour tout. On a adoré et nos invités aussi ! Et la livraison super pratique.</blockquote><figcaption>Une cliente · Octobre 2023</figcaption></figure><figure class="rev"><div class="stars" role="img" aria-label="5 sur 5">★★★★★</div><blockquote lang="fr">On s’est régalé sur le salé. Encore une fois, hot dog et club sandwich, c’est ce qu’on a préféré.</blockquote><figcaption>Une cliente · Octobre 2023</figcaption></figure><figure class="rev"><div class="stars" role="img" aria-label="5 sur 5">★★★★★</div><blockquote lang="fr">On a tous aimé chaque mignardise sucrée et salée ! On va recommander la prochaine fois. Service impeccable.</blockquote><figcaption>Un client · Août 2023</figcaption></figure></div>
   </section>
 
   <section id="commande">
@@ -320,6 +331,7 @@ footer { margin-bottom: 70px; }
         <h3 data-t>Récapitulatif</h3>
         <div id="recap"></div>
         <div class="total"><span data-t>Total</span><span id="total">0 €</span></div>
+        <p class="note deposit" id="deposit"></p>
         <div class="actions">
           <button class="btn primary" id="wa" type="button" data-t>Envoyer sur WhatsApp</button>
           <button class="btn" id="sumup" type="button" data-t>Payer avec SumUp</button>
@@ -398,10 +410,14 @@ var IMG = {
 /* ===== Langues : FR (par défaut), EN, ES. La commande WhatsApp reste toujours en français pour le traiteur. ===== */
 var LANG = "fr";
 var TR = {
+"Avis clients": ["Customer reviews","Opiniones de clientes"],
+"Retours reçus sur notre Instagram et notre Facebook.": ["Feedback received on our Instagram and Facebook.","Comentarios recibidos en nuestro Instagram y Facebook."],
+"Acompte de 30 % pour valider : {a}": ["30% deposit to confirm: {a}","Anticipo del 30 % para confirmar: {a}"],
+"Reste à régler à la livraison ou au retrait : {b}": ["Balance due on delivery or pickup: {b}","Resto a pagar en la entrega o recogida: {b}"],
 "Layer cake · 8 à 12 parts": ["Layer cake · 8 to 12 servings","Layer cake · 8 a 12 porciones"],
 "Layer cake · 12 à 16 parts": ["Layer cake · 12 to 16 servings","Layer cake · 12 a 16 porciones"],
 "Layer cake · 16 à 20 parts": ["Layer cake · 16 to 20 servings","Layer cake · 16 a 20 porciones"],
-"Commande à passer au moins 2 jours à l’avance. Retrait à Argenteuil ou livraison : 5 € par tranche de 10 km depuis Argenteuil, jusqu’à 100 km.": ["Orders must be placed at least 2 days in advance. Pickup in Argenteuil or delivery: €5 per 10 km from Argenteuil, up to 100 km.","Los pedidos deben hacerse con al menos 2 días de antelación. Recogida en Argenteuil o entrega: 5 € por cada 10 km desde Argenteuil, hasta 100 km."],
+"Commande à passer au moins 1 semaine à l’avance. Acompte de 30 % pour valider la commande, le reste à la livraison ou au retrait. Retrait à Argenteuil ou livraison : 5 € par tranche de 10 km depuis Argenteuil, jusqu’à 100 km.": ["Orders must be placed at least 1 week in advance. A 30% deposit confirms the order, the balance is paid on delivery or pickup. Pickup in Argenteuil or delivery: €5 per 10 km from Argenteuil, up to 100 km.","Los pedidos deben hacerse con al menos 1 semana de antelación. Un anticipo del 30 % confirma el pedido y el resto se paga en la entrega o recogida. Recogida en Argenteuil o entrega: 5 € por cada 10 km desde Argenteuil, hasta 100 km."],
 "Mini-burgers faits maison": ["Homemade mini burgers","Mini hamburguesas caseras"],
 "Plateau de macarons": ["Macaron platter","Bandeja de macarons"],
 "Beignets faits maison": ["Homemade doughnuts","Buñuelos caseros"],
@@ -536,10 +552,14 @@ var TR = {
 };
 
 var TR2 = {
+"Avis clients": ["Kundenstimmen","客户评价"],
+"Retours reçus sur notre Instagram et notre Facebook.": ["Rückmeldungen auf Instagram und Facebook.","来自我们 Instagram 和 Facebook 的反馈。"],
+"Acompte de 30 % pour valider : {a}": ["30 % Anzahlung zur Bestätigung: {a}","确认订单需支付 30% 定金：{a}"],
+"Reste à régler à la livraison ou au retrait : {b}": ["Restzahlung bei Lieferung oder Abholung: {b}","余款在配送或自取时支付：{b}"],
 "Layer cake · 8 à 12 parts": ["Layer Cake · 8 bis 12 Stücke","夹心蛋糕 · 8 至 12 份"],
 "Layer cake · 12 à 16 parts": ["Layer Cake · 12 bis 16 Stücke","夹心蛋糕 · 12 至 16 份"],
 "Layer cake · 16 à 20 parts": ["Layer Cake · 16 bis 20 Stücke","夹心蛋糕 · 16 至 20 份"],
-"Commande à passer au moins 2 jours à l’avance. Retrait à Argenteuil ou livraison : 5 € par tranche de 10 km depuis Argenteuil, jusqu’à 100 km.": ["Bestellung mindestens 2 Tage im Voraus. Abholung in Argenteuil oder Lieferung: 5 € pro 10 km ab Argenteuil, bis 100 km.","请至少提前 2 天下单。可在 Argenteuil 自取或配送：从 Argenteuil 起每 10 公里 5 欧元，最远 100 公里。"],
+"Commande à passer au moins 1 semaine à l’avance. Acompte de 30 % pour valider la commande, le reste à la livraison ou au retrait. Retrait à Argenteuil ou livraison : 5 € par tranche de 10 km depuis Argenteuil, jusqu’à 100 km.": ["Bestellung mindestens 1 Woche im Voraus. Eine Anzahlung von 30 % bestätigt die Bestellung, der Rest wird bei Lieferung oder Abholung bezahlt. Abholung in Argenteuil oder Lieferung: 5 € pro 10 km ab Argenteuil, bis 100 km.","请至少提前 1 周下单。支付 30% 定金确认订单，余款在配送或自取时支付。可在 Argenteuil 自取或配送：从 Argenteuil 起每 10 公里 5 欧元，最远 100 公里。"],
 "Mini-burgers faits maison": ["Hausgemachte Mini-Burger","自制迷你汉堡"],
 "Plateau de macarons": ["Macaron-Platte","马卡龙拼盘"],
 "Beignets faits maison": ["Hausgemachte Krapfen","自制甜甜圈"],
@@ -880,6 +900,8 @@ function update() {
   $("recap").innerHTML = html;
   var grand = total + dl.fee;
   $("total").textContent = eur(grand);
+  var dep = Math.ceil(grand * 0.3);
+  $("deposit").innerHTML = grand > 0 ? fmt(tr("Acompte de 30 % pour valider : {a}"), { a: "<b>" + eur(dep) + "</b>" }) + "<br>" + fmt(tr("Reste à régler à la livraison ou au retrait : {b}"), { b: eur(grand - dep) }) : "";
   $("barCount").textContent = count; $("barWord").textContent = tr("article(s)");
   $("barTotal").textContent = eur(grand);
   $("bar").classList.toggle("on", count > 0);
@@ -918,6 +940,7 @@ function buildMessage() {
   ls.forEach(function (l) { total += l.it.price * l.n; t += "• " + l.n + " × " + l.it.name + " (" + eur(l.it.price * l.n) + ")\n"; });
   if (mode === "Livraison") t += "• " + deliveryText(dl) + "\n";
   t += "\nTotal : " + eur(total + dl.fee) + (dl.state === "ok" || dl.state === "estimate" ? " (livraison incluse)" : mode === "Livraison" ? " (hors livraison, sur devis)" : "") + "\n\n";
+  t += "Acompte de 30 % pour valider : " + eur(Math.ceil((total + dl.fee) * 0.3)) + " (le reste à la livraison ou au retrait)\n\n";
   t += "Nom : " + prenom + " " + nom + "\nTéléphone : " + tel + "\n";
   var p = date.split("-");
   t += "Date de la prestation : " + (p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : date) + "\n";
@@ -961,7 +984,7 @@ $("sumup").addEventListener("click", function () {
 });
 
 (function () {
-  var d = new Date(); d.setDate(d.getDate() + 2);
+  var d = new Date(); d.setDate(d.getDate() + 7);
   var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   $("date").min = iso;
 })();
