@@ -29,7 +29,7 @@
   --bg: #A68464;          /* camel, fond principal */
   --head: #FBF5EC;        /* titres crème sur le fond camel */
   --fg: #2F1F15;          /* texte brun foncé */
-  --muted: #4A3427;
+  --muted: #2F1F15;
   --line: #C9AE91;
   --accent: #3A261B;      /* brun, boutons et mots mis en valeur sur le fond camel */
   --accent-fg: #FBF5EC;
@@ -65,12 +65,12 @@ h1, h2 { color: var(--head); }
 .logo img { height: 46px; width: auto; display: block; }
 .logo b { font-weight: 400; color: var(--accent); }
 .nav { display: flex; gap: 18px; font-size: .92rem; font-weight: 500; flex-wrap: wrap; }
-.nav a { text-decoration: none; color: var(--muted); }
+.nav a { text-decoration: none; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px; }
 .nav a:hover { color: var(--accent); }
 
 .lang { display: inline-flex; border: 1.5px solid var(--gold); border-radius: 999px; padding: 3px; gap: 2px; }
-.lang button { appearance: none; border: 0; background: transparent; color: var(--head); font: 600 .82rem var(--font-body); padding: 7px 11px; border-radius: 999px; cursor: pointer; min-height: 34px; }
-.lang button:hover { background: rgba(251,245,236,.16); }
+.lang button { appearance: none; border: 0; background: transparent; color: #2F1F15; font: 600 .82rem var(--font-body); padding: 7px 11px; border-radius: 999px; cursor: pointer; min-height: 44px; min-width: 44px; }
+.lang button:hover { background: rgba(251,245,236,.4); }
 .lang button[aria-pressed="true"] { background: var(--head); color: #3A261B; }
 @media (max-width: 560px) { .top { gap: 8px; } .lang { order: 3; width: 100%; justify-content: space-between; } .lang button { flex: 1; } }
 /* desktop : catalogue en deux colonnes sur grand écran */
@@ -121,7 +121,7 @@ section { padding-block: 40px; border-top: 1px solid var(--gold); }
 .ask { font-size: .82rem; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .price small { font-weight: 500; color: var(--muted); font-size: .78rem; }
 .stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; background: var(--card); }
-.stepper button { appearance: none; border: 0; background: transparent; color: var(--fg); font: 600 1.2rem var(--font-body); width: 38px; height: 38px; border-radius: 999px; cursor: pointer; }
+.stepper button { appearance: none; border: 0; background: transparent; color: var(--fg); font: 600 1.2rem var(--font-body); width: 44px; height: 44px; border-radius: 999px; cursor: pointer; }
 .stepper button:hover { color: var(--accent); }
 .stepper output { min-width: 26px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
 .row.has { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent); }
@@ -179,6 +179,11 @@ textarea { min-height: 96px; resize: vertical; }
 .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1.5px solid var(--gold); margin-top: 14px; padding-top: 12px; font-family: var(--font-display); font-size: 1.7rem; }
 .total span:last-child { font-variant-numeric: tabular-nums; }
 .actions { display: grid; gap: 10px; margin-top: 18px; }
+.note.info { margin: -6px 0 14px; font-size: .92rem; font-weight: 500; }
+.chips { position: sticky; top: 0; z-index: 3; display: flex; gap: 8px; overflow-x: auto; padding: 8px 0; margin-bottom: 4px; background: var(--bg); scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chips a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 999px; color: var(--fg); background: var(--card); text-decoration: none; font-weight: 600; font-size: .9rem; }
+.group { scroll-margin-top: 64px; }
 .note { font-size: .82rem; color: var(--muted); margin: 10px 0 0; }
 .msg { margin-top: 12px; font-size: .9rem; min-height: 1.3em; color: var(--accent); font-weight: 600; }
 .preview { display: none; white-space: pre-wrap; background: var(--bg); border: 1.5px dashed var(--line); border-radius: 10px; padding: 12px; font-size: .85rem; margin-top: 12px; overflow-wrap: anywhere; }
@@ -189,14 +194,14 @@ textarea { min-height: 96px; resize: vertical; }
 .ct { padding: 18px; min-width: 0; }
 .ct .k { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .ct .v { font-family: var(--font-display); font-size: 1.45rem; margin-top: 4px; overflow-wrap: anywhere; user-select: all; }
-.ct a.lnk { display: inline-block; margin-top: 8px; font-size: .9rem; font-weight: 600; color: var(--accent); }
+.ct a.lnk { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: .9rem; font-weight: 600; color: var(--accent); }
 footer { padding-block: 30px 10px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 /* floating cart bar */
 .bar { --accent: #FBF5EC; position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: #3A261B; color: #FBF5EC; border-top: 1.5px solid var(--gold); display: flex; justify-content: space-between; align-items: center; gap: 12px; transform: translateY(110%); transition: transform .25s; z-index: 5; }
 .bar.on { transform: none; }
 .bar b { font-variant-numeric: tabular-nums; }
-.bar a { background: var(--accent); color: var(--accent-fg); text-decoration: none; font-weight: 700; padding: 10px 20px; border-radius: 999px; }
+.bar a { background: var(--accent); color: #3A261B; text-decoration: none; font-weight: 700; padding: 10px 20px; border-radius: 999px; }
 .fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 4; display: inline-flex; align-items: center; gap: 8px; background: #25D366; color: #0B2E13; font-weight: 700; text-decoration: none; padding: 12px 18px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.28); }
 .fab:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .fab svg { width: 20px; height: 20px; fill: currentColor; }
@@ -251,6 +256,8 @@ footer { margin-bottom: 70px; }
       <h2 data-t>Catalogue</h2>
       <p data-t>Ajoutez vos produits avec + et −. Pour les plateaux, vous choisissez vos variétés dans la liste, à indiquer dans les précisions de la commande.</p>
     </div>
+    <p class="note info" data-t>Commande à passer au moins 2 jours à l’avance. Retrait à Argenteuil ou livraison : 5 € par tranche de 10 km depuis Argenteuil, jusqu’à 100 km.</p>
+    <nav class="chips" id="chips" aria-label="Catégories"></nav>
     <div id="menu"></div>
   </section>
 
@@ -391,6 +398,10 @@ var IMG = {
 /* ===== Langues : FR (par défaut), EN, ES. La commande WhatsApp reste toujours en français pour le traiteur. ===== */
 var LANG = "fr";
 var TR = {
+"Layer cake · 8 à 12 parts": ["Layer cake · 8 to 12 servings","Layer cake · 8 a 12 porciones"],
+"Layer cake · 12 à 16 parts": ["Layer cake · 12 to 16 servings","Layer cake · 12 a 16 porciones"],
+"Layer cake · 16 à 20 parts": ["Layer cake · 16 to 20 servings","Layer cake · 16 a 20 porciones"],
+"Commande à passer au moins 2 jours à l’avance. Retrait à Argenteuil ou livraison : 5 € par tranche de 10 km depuis Argenteuil, jusqu’à 100 km.": ["Orders must be placed at least 2 days in advance. Pickup in Argenteuil or delivery: €5 per 10 km from Argenteuil, up to 100 km.","Los pedidos deben hacerse con al menos 2 días de antelación. Recogida en Argenteuil o entrega: 5 € por cada 10 km desde Argenteuil, hasta 100 km."],
 "Mini-burgers faits maison": ["Homemade mini burgers","Mini hamburguesas caseras"],
 "Plateau de macarons": ["Macaron platter","Bandeja de macarons"],
 "Beignets faits maison": ["Homemade doughnuts","Buñuelos caseros"],
@@ -525,6 +536,10 @@ var TR = {
 };
 
 var TR2 = {
+"Layer cake · 8 à 12 parts": ["Layer Cake · 8 bis 12 Stücke","夹心蛋糕 · 8 至 12 份"],
+"Layer cake · 12 à 16 parts": ["Layer Cake · 12 bis 16 Stücke","夹心蛋糕 · 12 至 16 份"],
+"Layer cake · 16 à 20 parts": ["Layer Cake · 16 bis 20 Stücke","夹心蛋糕 · 16 至 20 份"],
+"Commande à passer au moins 2 jours à l’avance. Retrait à Argenteuil ou livraison : 5 € par tranche de 10 km depuis Argenteuil, jusqu’à 100 km.": ["Bestellung mindestens 2 Tage im Voraus. Abholung in Argenteuil oder Lieferung: 5 € pro 10 km ab Argenteuil, bis 100 km.","请至少提前 2 天下单。可在 Argenteuil 自取或配送：从 Argenteuil 起每 10 公里 5 欧元，最远 100 公里。"],
 "Mini-burgers faits maison": ["Hausgemachte Mini-Burger","自制迷你汉堡"],
 "Plateau de macarons": ["Macaron-Platte","马卡龙拼盘"],
 "Beignets faits maison": ["Hausgemachte Krapfen","自制甜甜圈"],
@@ -750,9 +765,9 @@ var CATALOG = [
     { id: "bx7", photos: ["brick1","brick2"], start: 0, name: "Bricks · box de 30", price: 25, unit: "box", desc: "30 pièces." }
   ]},
   { group: "Layer cakes & plat", sub: "Parfum et type de cake à préciser dans le formulaire. Décors réalisés sur mesure, photos indicatives.", strip: CAKES, items: [
-    { id: "lc1", photos: CAKES.slice(0), start: 0, name: "Layer cake · 45 €", price: 45, unit: "gâteau", desc: "8 à 12 parts." },
-    { id: "lc2", photos: CAKES.slice(0), start: 4, name: "Layer cake · 55 €", price: 55, unit: "gâteau", desc: "12 à 16 parts." },
-    { id: "lc3", photos: CAKES.slice(0), start: 5, name: "Layer cake · 65 €", price: 65, unit: "gâteau", desc: "16 à 20 parts." },
+    { id: "lc1", photos: CAKES.slice(0), start: 0, name: "Layer cake · 8 à 12 parts", price: 45, unit: "gâteau" },
+    { id: "lc2", photos: CAKES.slice(0), start: 4, name: "Layer cake · 12 à 16 parts", price: 55, unit: "gâteau" },
+    { id: "lc3", photos: CAKES.slice(0), start: 5, name: "Layer cake · 16 à 20 parts", price: 65, unit: "gâteau" },
     { id: "tc1", photos: ["tchiep"], start: 0, name: "Tchiep", price: 70, unit: "plat", desc: "" }
   ]}
 ];
@@ -766,8 +781,9 @@ function $(id) { return document.getElementById(id); }
 
 function renderMenu() {
   var html = "";
+  $("chips").innerHTML = CATALOG.map(function (g, gi) { return '<a href="#cat' + gi + '">' + tr(g.group) + '</a>'; }).join("");
   CATALOG.forEach(function (g, gi) {
-    html += '<div class="group"><h3>' + tr(g.group) + '</h3>' + (g.sub ? '<p class="sub">' + tr(g.sub) + '</p>' : '');
+    html += '<div class="group" id="cat' + gi + '"><h3>' + tr(g.group) + '</h3>' + (g.sub ? '<p class="sub">' + tr(g.sub) + '</p>' : '');
     if (g.strip) {
       html += '<div class="strip">' + g.strip.map(function (k, i) {
         return '<button type="button" data-gal="g' + gi + '" data-i="' + i + '" aria-label="' + tr("Agrandir la photo") + ' ' + (i + 1) + '"><img src="' + IMG[k] + '" alt="' + tr("Gâteau réalisé par FrantzCOOKING") + '" loading="lazy"></button>';
