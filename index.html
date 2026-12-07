@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/webp" href="images/emblem.webp">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FoodEstablishment","name":"FrantzCOOKING","description":"Plateaux salés et sucrés faits maison sur commande pour vos événements.","url":"https://frantzcooking.fr/","telephone":"+33763933037","image":"https://frantzcooking.fr/og-image.jpg","servesCuisine":"Traiteur, pâtisserie","areaServed":"Île-de-France","address":{"@type":"PostalAddress","addressLocality":"Argenteuil","addressCountry":"FR"},"sameAs":["https://www.instagram.com/frantzcooking","https://www.tiktok.com/@frantzcooking","https://www.facebook.com/frantzcooking"]}
+{"@context":"https://schema.org","@type":"FoodEstablishment","name":"FrantzCOOKING","description":"Plateaux salés et sucrés faits maison sur commande pour vos événements.","url":"https://frantzcooking.fr/","telephone":"+33763933037","image":"https://frantzcooking.fr/og-image.jpg","servesCuisine":"Traiteur, pâtisserie","areaServed":"Île-de-France","address":{"@type":"PostalAddress","addressLocality":"Argenteuil","addressCountry":"FR"},"founder":{"@type":"Person","name":"Frantz Guigma"},"sameAs":["https://www.instagram.com/frantzcooking","https://www.tiktok.com/@frantzcooking","https://www.facebook.com/frantzcooking"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -185,6 +185,11 @@ textarea { min-height: 96px; resize: vertical; }
 .rev blockquote { margin: 10px 0 12px; font-family: var(--font-display); font-size: 1.15rem; line-height: 1.4; }
 .rev figcaption { font-size: .85rem; color: var(--muted); font-weight: 600; }
 .note.deposit { margin: 8px 0 0; line-height: 1.5; }
+.about { display: flex; align-items: center; gap: 28px; background: var(--card); color: var(--fg); border-radius: 22px; padding: 24px; }
+.about img { width: 160px; height: 160px; flex: none; border-radius: 50%; object-fit: cover; border: 4px solid var(--gold); }
+.about h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 8px; color: var(--fg); }
+.about p { margin: 0 0 8px; max-width: 56ch; line-height: 1.55; }
+@media (max-width: 560px) { .about { flex-direction: column; text-align: center; padding: 22px 18px; } }
 .note.info { margin: -6px 0 14px; font-size: .92rem; font-weight: 500; }
 .chips { position: sticky; top: 0; z-index: 3; display: flex; gap: 8px; overflow-x: auto; padding: 8px 0; margin-bottom: 4px; background: var(--bg); scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
@@ -265,6 +270,17 @@ footer { margin-bottom: 70px; }
     <p class="note info" data-t>Commande à passer au moins 1 semaine à l’avance. Acompte de 30 % pour valider la commande, le reste à la livraison ou au retrait. Retrait à Argenteuil ou livraison : 5 € par tranche de 10 km depuis Argenteuil, jusqu’à 100 km.</p>
     <nav class="chips" id="chips" aria-label="Catégories"></nav>
     <div id="menu"></div>
+  </section>
+
+  <section id="apropos">
+    <div class="about">
+      <img src="images/frantz.webp" data-alt="Portrait de Frantz Guigma" alt="Portrait de Frantz Guigma" width="240" height="240" loading="lazy">
+      <div>
+        <h2 data-t>Qui est derrière FrantzCOOKING ?</h2>
+        <p data-t>Je m’appelle Frantz Guigma. Data scientist et actuaire de métier, je suis passionné de cuisine depuis tout petit.</p>
+        <p data-t>Chez FrantzCOOKING, tout est fait maison et sur commande, avec un seul objectif : sublimer vos papilles.</p>
+      </div>
+    </div>
   </section>
 
   <section id="avis">
@@ -410,6 +426,10 @@ var IMG = {
 /* ===== Langues : FR (par défaut), EN, ES. La commande WhatsApp reste toujours en français pour le traiteur. ===== */
 var LANG = "fr";
 var TR = {
+"Qui est derrière FrantzCOOKING ?": ["Who is behind FrantzCOOKING?","¿Quién está detrás de FrantzCOOKING?"],
+"Je m’appelle Frantz Guigma. Data scientist et actuaire de métier, je suis passionné de cuisine depuis tout petit.": ["My name is Frantz Guigma. A data scientist and actuary by profession, I have loved cooking since I was a child.","Me llamo Frantz Guigma. Soy científico de datos y actuario de profesión, y me apasiona cocinar desde pequeño."],
+"Chez FrantzCOOKING, tout est fait maison et sur commande, avec un seul objectif : sublimer vos papilles.": ["At FrantzCOOKING, everything is homemade and made to order, with a single goal: to delight your taste buds.","En FrantzCOOKING todo es casero y por encargo, con un único objetivo: deleitar su paladar."],
+"Portrait de Frantz Guigma": ["Portrait of Frantz Guigma","Retrato de Frantz Guigma"],
 "Avis clients": ["Customer reviews","Opiniones de clientes"],
 "Retours reçus sur notre Instagram et notre Facebook.": ["Feedback received on our Instagram and Facebook.","Comentarios recibidos en nuestro Instagram y Facebook."],
 "Acompte de 30 % pour valider : {a}": ["30% deposit to confirm: {a}","Anticipo del 30 % para confirmar: {a}"],
@@ -552,6 +572,10 @@ var TR = {
 };
 
 var TR2 = {
+"Qui est derrière FrantzCOOKING ?": ["Wer steckt hinter FrantzCOOKING?","FrantzCOOKING 背后是谁？"],
+"Je m’appelle Frantz Guigma. Data scientist et actuaire de métier, je suis passionné de cuisine depuis tout petit.": ["Ich heiße Frantz Guigma. Von Beruf Data Scientist und Aktuar, koche ich leidenschaftlich gern, seit ich klein bin.","我叫 Frantz Guigma，职业是数据科学家和精算师，从小就热爱烹饪。"],
+"Chez FrantzCOOKING, tout est fait maison et sur commande, avec un seul objectif : sublimer vos papilles.": ["Bei FrantzCOOKING ist alles hausgemacht und auf Bestellung, mit einem einzigen Ziel: Ihren Gaumen zu verwöhnen.","在 FrantzCOOKING，一切都是自制并按订单制作，只有一个目标：让您的味蕾得到升华。"],
+"Portrait de Frantz Guigma": ["Porträt von Frantz Guigma","Frantz Guigma 的肖像"],
 "Avis clients": ["Kundenstimmen","客户评价"],
 "Retours reçus sur notre Instagram et notre Facebook.": ["Rückmeldungen auf Instagram und Facebook.","来自我们 Instagram 和 Facebook 的反馈。"],
 "Acompte de 30 % pour valider : {a}": ["30 % Anzahlung zur Bestätigung: {a}","确认订单需支付 30% 定金：{a}"],
